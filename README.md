@@ -23,3 +23,6 @@ docker run -d -p 8000:8000 ghcr.io/kislyak12/amateur-league-api:latest
 * `npm run lint` — проверка оформления кода (ESLint)
 * `npm test` — запуск модульных тестов (Vitest)
 * `npm run build` — сборка приложения в директорию `dist/`
+
+## Рабочий интерфейс (GitHub Pages)
+https://kislyak12.github.io/amateur-league-ui/
