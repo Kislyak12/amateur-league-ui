@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Турнирная таблица любительской лиги</title>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Турнирная таблица любительской лиги</h1>
+      <div class="server-config">
+        <label for="server-url">Адрес сервера API:</label>
+        <input type="text" id="server-url" placeholder="http://localhost:8000" />
+        <button id="save-server-btn" type="button">Подключить</button>
+        <span id="connection-status" class="status">Не подключено</span>
+      </div>
+    </header>
+
+    <div id="error-banner" class="error-banner hidden"></div>
+
+    <main class="grid">
+      <section class="card">
+        <h2>Добавить команду</h2>
+        <form id="team-form">
+          <input type="text" id="team-name" placeholder="Название команды" required minlength="2" />
+          <input type="text" id="team-city" placeholder="Город / район (необязательно)" />
+          <button type="submit">Зарегистрировать команду</button>
+        </form>
+
+        <h3>Участники лиги</h3>
+        <ul id="teams-list" class="list"></ul>
+      </section>
+
+      <section class="card">
+        <h2>Записать результат матча</h2>
+        <form id="match-form">
+          <div class="row">
+            <select id="home-team" required></select>
+            <input type="number" id="home-goals" min="0" value="0" required />
+            <span>:</span>
+            <input type="number" id="away-goals" min="0" value="0" required />
+            <select id="away-team" required></select>
+          </div>
+          <button type="submit">Сохранить счёт</button>
+        </form>
+
+        <h3>Сыгранные матчи</h3>
+        <ul id="matches-list" class="list"></ul>
+      </section>
+    </main>
+
+    <section class="card standings-card">
+      <h2>Актуальная турнирная таблица</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>Команда</th>
+            <th>И</th>
+            <th>В</th>
+            <th>Н</th>
+            <th>П</th>
+            <th>ЗМ</th>
+            <th>ПМ</th>
+            <th>РМ</th>
+            <th>Очки</th>
+          </tr>
+        </thead>
+        <tbody id="standings-body"></tbody>
+      </table>
+    </section>
+  </div>
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
